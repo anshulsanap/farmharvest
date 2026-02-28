@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmCure - Empowering Farmers Worldwide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --grape-purple: #6b2d5c;
+            --grape-light: #9b5a8a;
+            --grape-lighter: #d4b5cc;
+            --grape-pale: #f5f0f4;
+            --green-primary: #4a7c59;
+            --green-light: #7fa88f;
+            --white: #ffffff;
+            --cream: #faf9f7;
+            --text-dark: #2d2d2d;
+            --text-light: #666666;
+            --border: #e8e4e1;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Grapes Background for Homepage */
+        .grapes-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.15;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'%3E%3Cdefs%3E%3CradialGradient id='grape1' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' style='stop-color:%236b2d5c;stop-opacity:0.8' /%3E%3Cstop offset='100%25' style='stop-color:%234a1f42;stop-opacity:0.3' /%3E%3C/radialGradient%3E%3C/defs%3E%3Cg transform='translate(200,100)'%3E%3Ccircle cx='150' cy='80' r='45' fill='url(%23grape1)'/%3E%3Ccircle cx='120' cy='140' r='42' fill='url(%23grape1)'/%3E%3Ccircle cx='180' cy='140' r='42' fill='url(%23grape1)'/%3E%3Ccircle cx='100' cy='200' r='40' fill='url(%23grape1)'/%3E%3Ccircle cx='150' cy='200' r='40' fill='url(%23grape1)'/%3E%3Ccircle cx='200' cy='200' r='40' fill='url(%23grape1)'/%3E%3Ccircle cx='130' cy='260' r='38' fill='url(%23grape1)'/%3E%3Ccircle cx='170' cy='260' r='38' fill='url(%23grape1)'/%3E%3Ccircle cx='150' cy='310' r='35' fill='url(%23grape1)'/%3E%3C/g%3E%3Cg transform='translate(800,400)'%3E%3Ccircle cx='150' cy='80' r='40' fill='url(%23grape1)'/%3E%3Ccircle cx='125' cy='130' r='38' fill='url(%23grape1)'/%3E%3Ccircle cx='175' cy='130' r='38' fill='url(%23grape1)'/%3E%3Ccircle cx='110' cy='180' r='36' fill='url(%23grape1)'/%3E%3Ccircle cx='150' cy='180' r='37' fill='url(%23grape1)'/%3E%3Ccircle cx='190' cy='180' r='36' fill='url(%23grape1)'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--grape-purple);
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--grape-purple), var(--grape-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(107, 45, 92, 0.3);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-menu a:hover {
+            color: var(--grape-purple);
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--grape-purple), var(--grape-light));
+            color: white;
+            box-shadow: 0 4px 15px rgba(107, 45, 92, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(107, 45, 92, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--grape-purple);
+            border: 2px solid var(--grape-purple);
+        }
+
+        .btn-secondary:hover {
+            background: var(--grape-purple);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 80px 0 60px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            width: 100%;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            font-weight: 900;
+            color: var(--grape-purple);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 22px;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--grape-purple);
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 50px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(107, 45, 92, 0.15);
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--grape-purple);
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: 'Poppins', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--grape-purple);
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 12px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .checkbox-label:hover {
+            border-color: var(--grape-purple);
+            background: var(--grape-pale);
+        }
+
+        .checkbox-label input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--grape-purple);
+        }
+
+        /* Market Prices Table */
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .price-table th,
+        .price-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .price-table th {
+            background: var(--grape-pale);
+            color: var(--grape-purple);
+            font-weight: 600;
+        }
+
+        .price-table tr:hover {
+            background: var(--grape-pale);
+        }
+
+        .price-up {
+            color: var(--green-primary);
+            font-weight: 600;
+        }
+
+        .price-down {
+            color: #c74444;
+            font-weight: 600;
+        }
+
+        /* Crop Card */
+        .crop-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+
+        .crop-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .crop-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: var(--grape-pale);
+        }
+
+        .crop-details {
+            padding: 20px;
+        }
+
+        .crop-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--grape-purple);
+            margin-bottom: 10px;
+        }
+
+        .crop-info {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 15px;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .crop-info-row {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .crop-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--grape-pale);
+            color: var(--grape-purple);
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* News Card */
+        .news-card {
+            background: white;
+            border-left: 4px solid var(--grape-purple);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .news-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--grape-purple);
+            margin-bottom: 10px;
+        }
+
+        .news-meta {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        .news-summary {
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Filter Pills */
+        .filter-pills {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-pill {
+            padding: 8px 20px;
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .filter-pill:hover,
+        .filter-pill.active {
+            background: var(--grape-purple);
+            color: white;
+            border-color: var(--grape-purple);
+        }
+
+        /* Stats Display */
+        .stat-box {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--grape-pale), white);
+            border-radius: 15px;
+        }
+
+        .stat-value {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--grape-purple);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: var(--text-light);
+            margin-top: 10px;
+        }
+
+        /* Map Container */
+        .map-container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .state-card {
+            background: var(--grape-pale);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .state-card:hover {
+            background: var(--grape-lighter);
+            transform: translateX(5px);
+        }
+
+        .state-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--grape-purple);
+            margin-bottom: 10px;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: var(--grape-purple);
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: var(--grape-purple);
+            margin-bottom: 30px;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--green-primary), var(--green-light));
+            color: white;
+            padding: 18px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            z-index: 3000;
+            transform: translateX(400px);
+            transition: transform 0.3s;
+            font-weight: 500;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        /* Upload Preview */
+        .upload-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .upload-preview {
+            position: relative;
+            border: 2px dashed var(--border);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .upload-preview:hover {
+            border-color: var(--grape-purple);
+            background: var(--grape-pale);
+        }
+
+        .upload-preview img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        /* Chart Container */
+        .chart-container {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--grape-pale);
+            border-top-color: var(--grape-purple);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 40px auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .grid-2, .grid-3, .grid-4 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Feature Icons */
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--grape-purple), var(--grape-light));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(107, 45, 92, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        // API Service
+        const API = {
+            async register(userData) {
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                const user = {
+                    id: Date.now(),
+                    ...userData,
+                    createdAt: new Date().toISOString()
+                };
+                localStorage.setItem('farmcure_user', JSON.stringify(user));
+                await this.sendConfirmationEmail(userData.email);
+                await this.sendWelcomeEmail(userData.email);
+                return { success: true, user };
+            },
+
+            async sendConfirmationEmail(email) {
+                await new Promise(resolve => setTimeout(resolve, 500));
+                console.log(`✉️ Confirmation email sent to ${email}`);
+                return { success: true };
+            },
+
+            async sendWelcomeEmail(email) {
+                await new Promise(resolve => setTimeout(resolve, 500));
+                console.log(`✉️ Welcome email with website link sent to ${email}`);
+                return { success: true };
+            },
+
+            async getLocalPrices(location) {
+                await new Promise(resolve => setTimeout(resolve, 600));
+                return {
+                    location,
+                    prices: [
+                        { crop: 'Grapes', price: 85, unit: 'kg', change: 5.2 },
+                        { crop: 'Onions', price: 40, unit: 'kg', change: -2.1 },
+                        { crop: 'Wheat', price: 25, unit: 'kg', change: 1.5 },
+                        { crop: 'Tomatoes', price: 35, unit: 'kg', change: 3.8 },
+                        { crop: 'Apples', price: 120, unit: 'kg', change: -1.2 },
+                        { crop: 'Mangoes', price: 95, unit: 'kg', change: 4.5 },
+                        { crop: 'Potatoes', price: 22, unit: 'kg', change: 0.8 },
+                        { crop: 'Rice', price: 45, unit: 'kg', change: 2.3 }
+                    ],
+                    lastUpdated: new Date().toISOString()
+                };
+            },
+
+            async getInternationalPrices(country) {
+                await new Promise(resolve => setTimeout(resolve, 600));
+                const prices = {
+                    'USA': [
+                        { crop: 'Grapes', price: 4.5, unit: 'lb', change: 2.1 },
+                        { crop: 'Onions', price: 1.8, unit: 'lb', change: -0.5 },
+                        { crop: 'Wheat', price: 0.9, unit: 'lb', change: 0.3 },
+                        { crop: 'Tomatoes', price: 2.5, unit: 'lb', change: 1.2 },
+                        { crop: 'Apples', price: 3.8, unit: 'lb', change: -0.8 }
+                    ],
+                    'UAE': [
+                        { crop: 'Grapes', price: 18, unit: 'kg', change: 3.2 },
+                        { crop: 'Onions', price: 8, unit: 'kg', change: -1.1 },
+                        { crop: 'Wheat', price: 5, unit: 'kg', change: 0.8 },
+                        { crop: 'Tomatoes', price: 12, unit: 'kg', change: 2.5 }
+                    ],
+                    'UK': [
+                        { crop: 'Grapes', price: 3.2, unit: 'kg', change: 1.5 },
+                        { crop: 'Onions', price: 1.5, unit: 'kg', change: -0.3 },
+                        { crop: 'Wheat', price: 0.7, unit: 'kg', change: 0.2 },
+                        { crop: 'Apples', price: 2.8, unit: 'kg', change: 0.9 }
+                    ]
+                };
+                return {
+                    country,
+                    prices: prices[country] || prices['USA'],
+                    currency: country === 'UAE' ? 'AED' : country === 'UK' ? 'GBP' : 'USD',
+                    lastUpdated: new Date().toISOString()
+                };
+            },
+
+            async getAgriNews(location) {
+                await new Promise(resolve => setTimeout(resolve, 500));
+                return [
+                    {
+                        id: 1,
+                        title: `Agricultural Subsidy Boost in ${location}`,
+                        summary: 'Government announces 30% increase in agricultural subsidies for small farmers, benefiting over 100,000 farming families.',
+                        date: new Date().toISOString(),
+                        source: 'AgriNews India',
+                        category: 'Policy'
+                    },
+                    {
+                        id: 2,
+                        title: 'Record Grape Harvest Expected This Season',
+                        summary: 'Maharashtra farmers anticipate record grape production with new cultivation techniques, expecting 25% increase in yield.',
+                        date: new Date(Date.now() - 86400000).toISOString(),
+                        source: 'Farm Weekly',
+                        category: 'Market'
+                    },
+                    {
+                        id: 3,
+                        title: 'Weather Alert: Favorable Conditions Ahead',
+                        summary: 'Meteorological department forecasts ideal weather conditions for Kharif crops with well-distributed rainfall.',
+                        date: new Date(Date.now() - 172800000).toISOString(),
+                        source: 'Weather Bureau',
+                        category: 'Weather'
+                    },
+                    {
+                        id: 4,
+                        title: 'International Demand for Indian Produce Soars',
+                        summary: 'European and Middle Eastern markets show 40% increase in demand for Indian fruits and vegetables.',
+                        date: new Date(Date.now() - 259200000).toISOString(),
+                        source: 'Export Council',
+                        category: 'Export'
+                    },
+                    {
+                        id: 5,
+                        title: 'New Technology: Drone-Based Crop Monitoring',
+                        summary: 'Farmers adopt drone technology for precision agriculture, reducing water usage by 30% and improving crop health.',
+                        date: new Date(Date.now() - 345600000).toISOString(),
+                        source: 'Tech Agriculture',
+                        category: 'Technology'
+                    }
+                ];
+            },
+
+            async getCropDistribution() {
+                await new Promise(resolve => setTimeout(resolve, 600));
+                return {
+                    states: [
+                        { 
+                            name: 'Maharashtra', 
+                            crops: { Grapes: 45, Onions: 30, Sugarcane: 15, Cotton: 10 }, 
+                            exports: 2500, 
+                            imports: 200 
+                        },
+                        { 
+                            name: 'Punjab', 
+                            crops: { Wheat: 60, Rice: 25, Cotton: 10, Maize: 5 }, 
+                            exports: 3200, 
+                            imports: 150 
+                        },
+                        { 
+                            name: 'Karnataka', 
+                            crops: { Coffee: 40, Grapes: 25, Sugarcane: 20, Banana: 15 }, 
+                            exports: 1800, 
+                            imports: 300 
+                        },
+                        { 
+                            name: 'Gujarat', 
+                            crops: { Cotton: 45, Groundnut: 30, Wheat: 15, Millet: 10 }, 
+                            exports: 2100, 
+                            imports: 250 
+                        },
+                        { 
+                            name: 'Tamil Nadu', 
+                            crops: { Rice: 50, Sugarcane: 25, Cotton: 15, Banana: 10 }, 
+                            exports: 1600, 
+                            imports: 400 
+                        },
+                        { 
+                            name: 'Uttar Pradesh', 
+                            crops: { Wheat: 40, Sugarcane: 35, Rice: 15, Potato: 10 }, 
+                            exports: 2800, 
+                            imports: 300 
+                        }
+                    ]
+                };
+            },
+
+            async uploadCrop(cropData) {
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                const crop = {
+                    id: Date.now(),
+                    ...cropData,
+                    uploadedAt: new Date().toISOString(),
+                    status: 'Listed'
+                };
+                
+                const crops = JSON.parse(localStorage.getItem('farmcure_crops') || '[]');
+                crops.push(crop);
+                localStorage.setItem('farmcure_crops', JSON.stringify(crops));
+                
+                return { success: true, crop };
+            },
+
+            async getUserCrops(userId) {
+                await new Promise(resolve => setTimeout(resolve, 400));
+                const crops = JSON.parse(localStorage.getItem('farmcure_crops') || '[]');
+                return crops.filter(crop => crop.userId === userId);
+            }
+        };
+
+        // Main App
+        function FarmCureApp() {
+            const [currentPage, setCurrentPage] = useState('home');
+            const [user, setUser] = useState(null);
+            const [notification, setNotification] = useState('');
+
+            useEffect(() => {
+                const savedUser = localStorage.getItem('farmcure_user');
+                if (savedUser) {
+                    setUser(JSON.parse(savedUser));
+                }
+            }, []);
+
+            const showNotification = (message) => {
+                setNotification(message);
+                setTimeout(() => setNotification(''), 4000);
+            };
+
+            const logout = () => {
+                localStorage.removeItem('farmcure_user');
+                setUser(null);
+                setCurrentPage('home');
+                showNotification('Logged out successfully');
+            };
+
+            return (
+                <>
+                    <Navbar 
+                        currentPage={currentPage} 
+                        setCurrentPage={setCurrentPage}
+                        user={user}
+                        logout={logout}
+                    />
+                    
+                    {currentPage === 'home' && <HomePage setCurrentPage={setCurrentPage} />}
+                    {currentPage === 'register' && <RegisterPage setUser={setUser} setCurrentPage={setCurrentPage} showNotification={showNotification} />}
+                    {currentPage === 'dashboard' && user && <Dashboard user={user} showNotification={showNotification} />}
+                    {currentPage === 'crops' && user && <CropManagement user={user} showNotification={showNotification} />}
+                    {currentPage === 'market' && <MarketPrices user={user} />}
+                    {currentPage === 'news' && <NewsPage user={user} />}
+                    {currentPage === 'map' && <CropMap />}
+                    {currentPage === 'export' && <ExportJourney />}
+                    
+                    {notification && (
+                        <div className={`notification ${notification ? 'show' : ''}`}>
+                            {notification}
+                        </div>
+                    )}
+                </>
+            );
+        }
+
+        // Navbar
+        function Navbar({ currentPage, setCurrentPage, user, logout }) {
+            return (
+                <nav className="navbar">
+                    <div className="container">
+                        <div className="nav-content">
+                            <div className="logo" onClick={() => setCurrentPage('home')}>
+                                <div className="logo-icon">🌾</div>
+                                <span>FarmCure</span>
+                            </div>
+                            <ul className="nav-menu">
+                                <li><a onClick={() => setCurrentPage('home')}>Home</a></li>
+                                {user ? (
+                                    <>
+                                        <li><a onClick={() => setCurrentPage('dashboard')}>Dashboard</a></li>
+                                        <li><a onClick={() => setCurrentPage('crops')}>My Crops</a></li>
+                                        <li><a onClick={() => setCurrentPage('market')}>Market Rates</a></li>
+                                        <li><a onClick={() => setCurrentPage('news')}>News</a></li>
+                                        <li><a onClick={() => setCurrentPage('map')}>Crop Map</a></li>
+                                        <li><a onClick={() => setCurrentPage('export')}>Export</a></li>
+                                        <li><button className="btn btn-secondary" onClick={logout}>Logout</button></li>
+                                    </>
+                                ) : (
+                                    <>
+                                        <li><a onClick={() => setCurrentPage('market')}>Market Rates</a></li>
+                                        <li><a onClick={() => setCurrentPage('news')}>News</a></li>
+                                        <li><button className="btn btn-primary" onClick={() => setCurrentPage('register')}>Get Started</button></li>
+                                    </>
+                                )}
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+            );
+        }
+
+        // Home Page
+        function HomePage({ setCurrentPage }) {
+            return (
+                <div className="hero">
+                    <div className="grapes-background"></div>
+                    <div className="container">
+                        <div className="hero-content">
+                            <h1>Empowering Farmers<br/>Worldwide</h1>
+                            <p>Connect with global markets, get real-time prices, manage your crops, and access the latest agricultural news - all in one place.</p>
+                            <div className="hero-buttons">
+                                <button className="btn btn-primary" onClick={() => setCurrentPage('register')}>
+                                    Start Your Journey
+                                </button>
+                                <button className="btn btn-secondary" onClick={() => setCurrentPage('market')}>
+                                    View Market Rates
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // Register Page
+        function RegisterPage({ setUser, setCurrentPage, showNotification }) {
+            const [formData, setFormData] = useState({
+                name: '',
+                email: '',
+                phone: '',
+                location: '',
+                farmSize: '',
+                crops: []
+            });
+            const [loading, setLoading] = useState(false);
+
+            const availableCrops = [
+                'Grapes', 'Onions', 'Wheat', 'Rice', 'Cotton', 'Sugarcane',
+                'Tomatoes', 'Potatoes', 'Apples', 'Mangoes', 'Bananas',
+                'Coffee', 'Tea', 'Corn', 'Barley', 'Soybeans'
+            ];
+
+            const handleSubmit = async (e) => {
+                e.preventDefault();
+                setLoading(true);
+
+                try {
+                    const result = await API.register(formData);
+                    setUser(result.user);
+                    showNotification('✅ Registration successful! Welcome emails sent to ' + formData.email);
+                    setTimeout(() => setCurrentPage('dashboard'), 2000);
+                } catch (error) {
+                    showNotification('❌ Registration failed. Please try again.');
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            const handleCropToggle = (crop) => {
+                setFormData(prev => ({
+                    ...prev,
+                    crops: prev.crops.includes(crop)
+                        ? prev.crops.filter(c => c !== crop)
+                        : [...prev.crops, crop]
+                }));
+            };
+
+            return (
+                <div className="section" style={{ paddingTop: '120px', minHeight: '100vh' }}>
+                    <div className="container">
+                        <h2 className="section-title">Join FarmCure Today</h2>
+                        <p className="section-subtitle">Register your farm and start connecting with global markets</p>
+                        
+                        <div style={{ maxWidth: '700px', margin: '0 auto' }}>
+                            <div className="card">
+                                <form onSubmit={handleSubmit}>
+                                    <div className="form-group">
+                                        <label>Full Name *</label>
+                                        <input 
+                                            type="text"
+                                            className="form-control"
+                                            value={formData.name}
+                                            onChange={(e) => setFormData({...formData, name: e.target.value})}
+                                            required
+                                            placeholder="Enter your full name"
+                                        />
+                                    </div>
+
+                                    <div className="form-group">
+                                        <label>Email Address *</label>
+                                        <input 
+                                            type="email"
+                                            className="form-control"
+                                            value={formData.email}
+                                            onChange={(e) => setFormData({...formData, email: e.target.value})}
+                                            required
+                                            placeholder="your.email@example.com"
+                                        />
+                                        <small style={{ color: 'var(--text-light)', fontSize: '13px', marginTop: '5px', display: 'block' }}>
+                                            You'll receive confirmation and welcome emails here
+                                        </small>
+                                    </div>
+
+                                    <div className="form-group">
+                                        <label>Phone Number *</label>
+                                        <input 
+                                            type="tel"
+                                            className="form-control"
+                                            value={formData.phone}
+                                            onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                                            required
+                                            placeholder="+91-XXXXXXXXXX"
+                                        />
+                                    </div>
+
+                                    <div className="form-group">
+                                        <label>Location (City, State) *</label>
+                                        <input 
+                                            type="text"
+                                            className="form-control"
+                                            placeholder="e.g., Nashik, Maharashtra"
+                                            value={formData.location}
+                                            onChange={(e) => setFormData({...formData, location: e.target.value})}
+                                            required
+                                        />
+                                        <small style={{ color: 'var(--text-light)', fontSize: '13px', marginTop: '5px', display: 'block' }}>
+                                            We'll show you location-specific news and market rates
+                                        </small>
+                                    </div>
+
+                                    <div className="form-group">
+                                        <label>Farm Size (in acres) *</label>
+                                        <input 
+                                            type="number"
+                                            className="form-control"
+                                            value={formData.farmSize}
+                                            onChange={(e) => setFormData({...formData, farmSize: e.target.value})}
+                                            required
+                                            placeholder="Enter farm size"
+                                        />
+                                    </div>
+
+                                    <div className="form-group">
+                                        <label>Select Crops You Grow *</label>
+                                        <div className="checkbox-grid">
+                                            {availableCrops.map(crop => (
+                                                <label key={crop} className="checkbox-label">
+                                                    <input 
+                                                        type="checkbox"
+                                                        checked={formData.crops.includes(crop)}
+                                                        onChange={() => handleCropToggle(crop)}
+                                                    />
+                                                    <span>{crop}</span>
+                                                </label>
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                    <button 
+                                        type="submit" 
+                                        className="btn btn-primary" 
+                                        style={{ width: '100%', marginTop: '20px', fontSize: '16px', padding: '14px' }}
+                                        disabled={loading}
+                                    >
+                                        {loading ? 'Registering...' : 'Register Now'}
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // Dashboard
+        function Dashboard({ user, showNotification }) {
+            const [localPrices, setLocalPrices] = useState(null);
+            const [news, setNews] = useState([]);
+            const [loading, setLoading] = useState(true);
+
+            useEffect(() => {
+                loadDashboardData();
+            }, []);
+
+            const loadDashboardData = async () => {
+                try {
+                    const [prices, newsData] = await Promise.all([
+                        API.getLocalPrices(user.location),
+                        API.getAgriNews(user.location)
+                    ]);
+                    setLocalPrices(prices);
+                    setNews(newsData);
+                } catch (error) {
+                    showNotification('Error loading dashboard data');
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            if (loading) return <div className="section"><div className="container"><div className="spinner"></div></div></div>;
+
+            return (
+                <div className="section" style={{ paddingTop: '120px', minHeight: '100vh' }}>
+                    <div className="container">
+                        <h2 className="section-title">Welcome back, {user.name}! 👋</h2>
+
+                        <div className="grid-3" style={{ marginBottom: '50px' }}>
+                            <div className="stat-box">
+                                <div className="stat-value">{user.farmSize}</div>
+                                <div className="stat-label">Acres of Land</div>
+                            </div>
+                            <div className="stat-box">
+                                <div className="stat-value">{user.crops.length}</div>
+                                <div className="stat-label">Crop Varieties</div>
+                            </div>
+                            <div className="stat-box">
+                                <div className="stat-value">₹{localPrices.prices[0]?.price}</div>
+                                <div className="stat-label">Top Crop Price/kg</div>
+                            </div>
+                        </div>
+
+                        <div className="grid-2">
+                            <div>
+                                <h3 style={{ color: 'var(--grape-purple)', marginBottom: '25px', fontSize: '24px' }}>
+                                    📰 Latest News - {user.location}
+                                </h3>
+                                {news.slice(0, 3).map(item => (
+                                    <div key={item.id} className="news-card">
+                                        <div className="news-title">{item.title}</div>
+                                        <div className="news-meta">
+                                            {item.source} • {new Date(item.date).toLocaleDateString()}
+                                        </div>
+                                        <div className="news-summary">{item.summary}</div>
+                                    </div>
+                                ))}
+                            </div>
+
+                            <div>
+                                <h3 style={{ color: 'var(--grape-purple)', marginBottom: '25px', fontSize: '24px' }}>
+                                    💰 Local Market Prices
+                                </h3>
+                                <div className="card">
+                                    <table className="price-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Crop</th>
+                                                <th>Price</th>
+                                                <th>Change</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {localPrices.prices.slice(0, 6).map((item, idx) => (
+                                                <tr key={idx}>
+                                                    <td><strong>{item.crop}</strong></td>
+                                                    <td>₹{item.price}/{item.unit}</td>
+                                                    <td className={item.change > 0 ? 'price-up' : 'price-down'}>
+                                                        {item.change > 0 ? '↑' : '↓'} {Math.abs(item.change)}%
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // Crop Management
+        function CropManagement({ user, showNotification }) {
+            const [crops, setCrops] = useState([]);
+            const [showUploadModal, setShowUploadModal] = useState(false);
+            const [loading, setLoading] = useState(true);
+            const [uploadData, setUploadData] = useState({
+                cropType: '',
+                variety: '',
+                quantity: '',
+                age: '',
+                readyInDays: '',
+                color: '',
+                sweetness: '',
+                description: '',
+                photos: []
+            });
+
+            useEffect(() => {
+                loadUserCrops();
+            }, []);
+
+            const loadUserCrops = async () => {
+                try {
+                    const userCrops = await API.getUserCrops(user.id);
+                    setCrops(userCrops);
+                } catch (error) {
+                    showNotification('Error loading crops');
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            const handleUpload = async (e) => {
+                e.preventDefault();
+                try {
+                    await API.uploadCrop({
+                        ...uploadData,
+                        userId: user.id,
+                        farmerName: user.name,
+                        location: user.location
+                    });
+                    showNotification('✅ Crop uploaded successfully!');
+                    setShowUploadModal(false);
+                    loadUserCrops();
+                    setUploadData({
+                        cropType: '',
+                        variety: '',
+                        quantity: '',
+                        age: '',
+                        readyInDays: '',
+                        color: '',
+                        sweetness: '',
+                        description: '',
+                        photos: []
+                    });
+                } catch (error) {
+                    showNotification('❌ Upload failed. Please try again.');
+                }
+            };
+
+            const handlePhotoUpload = (e) => {
+                const files = Array.from(e.target.files);
+                const readers = files.map(file => {
+                    return new Promise((resolve) => {
+                        const reader = new FileReader();
+                        reader.onloadend = () => resolve(reader.result);
+                        reader.readAsDataURL(file);
+                    });
+                });
+
+                Promise.all(readers).then(results => {
+                    setUploadData(prev => ({
+                        ...prev,
+                        photos: [...prev.photos, ...results]
+                    }));
+                });
+            };
+
+            if (loading) return <div className="section"><div className="container"><div className="spinner"></div></div></div>;
+
+            return (
+                <div className="section" style={{ paddingTop: '120px', minHeight: '100vh' }}>
+                    <div className="container">
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '40px' }}>
+                            <h2 className="section-title" style={{ marginBottom: 0 }}>My Crops</h2>
+                            <button className="btn btn-primary" onClick={() => setShowUploadModal(true)}>
+                                📤 Upload New Crop
+                            </button>
+                        </div>
+
+                        {crops.length === 0 ? (
+                            <div className="card" style={{ textAlign: 'center', padding: '60px' }}>
+                                <div style={{ fontSize: '60px', marginBottom: '20px' }}>🌾</div>
+                                <h3 style={{ color: 'var(--grape-purple)', marginBottom: '15px' }}>No crops uploaded yet</h3>
+                                <p style={{ color: 'var(--text-light)', marginBottom: '25px' }}>
+                                    Start by uploading your first crop to showcase to potential buyers
+                                </p>
+                                <button className="btn btn-primary" onClick={() => setShowUploadModal(true)}>
+                                    Upload Your First Crop
+                                </button>
+                            </div>
+                        ) : (
+                            <div className="grid-3">
+                                {crops.map(crop => (
+                                    <div key={crop.id} className="crop-card">
+                                        {crop.photos && crop.photos.length > 0 ? (
+                                            <img src={crop.photos[0]} alt={crop.cropType} className="crop-image" />
+                                        ) : (
+                                            <div className="crop-image" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '50px' }}>
+                                                🌾
+                                            </div>
+                                        )}
+                                        <div className="crop-details">
+                                            <div className="crop-title">{crop.cropType} - {crop.variety}</div>
+                                            <div className="crop-info">
+                                                <div className="crop-info-row">
+                                                    <span>Quantity:</span>
+                                                    <strong>{crop.quantity} kg</strong>
+                                                </div>
+                                                <div className="crop-info-row">
+                                                    <span>Age:</span>
+                                                    <strong>{crop.age} days</strong>
+                                                </div>
+                                                <div className="crop-info-row">
+                                                    <span>Ready in:</span>
+                                                    <strong>{crop.readyInDays} days</strong>
+                                                </div>
+                                                <div className="crop-info-row">
+                                                    <span>Color:</span>
+                                                    <strong>{crop.color}</strong>
+                                                </div>
+                                                <div className="crop-info-row">
+                                                    <span>Sweetness:</span>
+                                                    <strong>{crop.sweetness}</strong>
+                                                </div>
+                                            </div>
+                                            <span className="crop-badge">{crop.status}</span>
+                                            <p style={{ marginTop: '15px', color: 'var(--text-light)', fontSize: '14px' }}>
+                                                {crop.description}
+                                            </p>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+
+                        {showUploadModal && (
+                            <div className={`modal ${showUploadModal ? 'active' : ''}`}>
+                                <div className="modal-content" style={{ maxWidth: '700px' }}>
+                                    <button className="modal-close" onClick={() => setShowUploadModal(false)}>×</button>
+                                    <h2 className="modal-title">Upload Your Crop</h2>
+                                    
+                                    <form onSubmit={handleUpload}>
+                                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+                                            <div className="form-group">
+                                                <label>Crop Type *</label>
+                                                <select 
+                                                    className="form-control"
+                                                    value={uploadData.cropType}
+                                                    onChange={(e) => setUploadData({...uploadData, cropType: e.target.value})}
+                                                    required
+                                                >
+                                                    <option value="">Select Crop</option>
+                                                    <option value="Grapes">Grapes</option>
+                                                    <option value="Onions">Onions</option>
+                                                    <option value="Wheat">Wheat</option>
+                                                    <option value="Tomatoes">Tomatoes</option>
+                                                    <option value="Apples">Apples</option>
+                                                    <option value="Mangoes">Mangoes</option>
+                                                    <option value="Rice">Rice</option>
+                                                    <option value="Potatoes">Potatoes</option>
+                                                </select>
+                                            </div>
+
+                                            <div className="form-group">
+                                                <label>Variety *</label>
+                                                <input 
+                                                    type="text"
+                                                    className="form-control"
+                                                    value={uploadData.variety}
+                                                    onChange={(e) => setUploadData({...uploadData, variety: e.target.value})}
+                                                    required
+                                                    placeholder="e.g., Thompson Seedless"
+                                                />
+                                            </div>
+
+                                            <div className="form-group">
+                                                <label>Quantity (kg) *</label>
+                                                <input 
+                                                    type="number"
+                                                    className="form-control"
+                                                    value={uploadData.quantity}
+                                                    onChange={(e) => setUploadData({...uploadData, quantity: e.target.value})}
+                                                    required
+                                                    placeholder="Enter quantity"
+                                                />
+                                            </div>
+
+                                            <div className="form-group">
+                                                <label>Crop Age (days) *</label>
+                                                <input 
+                                                    type="number"
+                                                    className="form-control"
+                                                    value={uploadData.age}
+                                                    onChange={(e) => setUploadData({...uploadData, age: e.target.value})}
+                                                    required
+                                                    placeholder="Current age"
+                                                />
+                                            </div>
+
+                                            <div className="form-group">
+                                                <label>Ready in (days) *</label>
+                                                <input 
+                                                    type="number"
+                                                    className="form-control"
+                                                    value={uploadData.readyInDays}
+                                                    onChange={(e) => setUploadData({...uploadData, readyInDays: e.target.value})}
+                                                    required
+                                                    placeholder="Days until harvest"
+                                                />
+                                            </div>
+
+                                            <div className="form-group">
+                                                <label>Color *</label>
+                                                <input 
+                                                    type="text"
+                                                    className="form-control"
+                                                    value={uploadData.color}
+                                                    onChange={(e) => setUploadData({...uploadData, color: e.target.value})}
+                                                    required
+                                                    placeholder="e.g., Deep Green"
+                                                />
+                                            </div>
+                                        </div>
+
+                                        <div className="form-group">
+                                            <label>Sweetness Level *</label>
+                                            <select 
+                                                className="form-control"
+                                                value={uploadData.sweetness}
+                                                onChange={(e) => setUploadData({...uploadData, sweetness: e.target.value})}
+                                                required
+                                            >
+                                                <option value="">Select Level</option>
+                                                <option value="Very Sweet">Very Sweet</option>
+                                                <option value="Sweet">Sweet</option>
+                                                <option value="Moderately Sweet">Moderately Sweet</option>
+                                                <option value="Mild">Mild</option>
+                                                <option value="Not Applicable">Not Applicable</option>
+                                            </select>
+                                        </div>
+
+                                        <div className="form-group">
+                                            <label>Description *</label>
+                                            <textarea 
+                                                className="form-control"
+                                                rows="3"
+                                                value={uploadData.description}
+                                                onChange={(e) => setUploadData({...uploadData, description: e.target.value})}
+                                                placeholder="Describe your crop quality, growing conditions, certifications..."
+                                                required
+                                            ></textarea>
+                                        </div>
+
+                                        <div className="form-group">
+                                            <label>Upload Photos (Max 5)</label>
+                                            <input 
+                                                type="file"
+                                                className="form-control"
+                                                accept="image/*"
+                                                multiple
+                                                onChange={handlePhotoUpload}
+                                            />
+                                            {uploadData.photos.length > 0 && (
+                                                <div className="upload-grid">
+                                                    {uploadData.photos.map((photo, idx) => (
+                                                        <div key={idx} className="upload-preview">
+                                                            <img src={photo} alt={`Crop ${idx + 1}`} />
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            )}
+                                        </div>
+
+                                        <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '20px' }}>
+                                            Upload Crop
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            );
+        }
+
+        // Market Prices
+        function MarketPrices({ user }) {
+            const [selectedCountry, setSelectedCountry] = useState('USA');
+            const [internationalPrices, setInternationalPrices] = useState(null);
+            const [localPrices, setLocalPrices] = useState(null);
+            const [loading, setLoading] = useState(true);
+            const chartRef = useRef(null);
+            const chartInstance = useRef(null);
+
+            const countries = ['USA', 'UAE', 'UK'];
+
+            useEffect(() => {
+                loadMarketData();
+            }, [selectedCountry]);
+
+            const loadMarketData = async () => {
+                setLoading(true);
+                try {
+                    const [intl, local] = await Promise.all([
+                        API.getInternationalPrices(selectedCountry),
+                        API.getLocalPrices(user?.location || 'India')
+                    ]);
+                    setInternationalPrices(intl);
+                    setLocalPrices(local);
+                    updateChart(local, intl);
+                } catch (error) {
+                    console.error('Error loading market data:', error);
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            const updateChart = (local, intl) => {
+                if (!chartRef.current) return;
+
+                if (chartInstance.current) {
+                    chartInstance.current.destroy();
+                }
+
+                const ctx = chartRef.current.getContext('2d');
+                
+                const matchedData = local.prices.slice(0, 5).map(localCrop => {
+                    const intlCrop = intl.prices.find(p => p.crop === localCrop.crop);
+                    return {
+                        crop: localCrop.crop,
+                        local: localCrop.price,
+                        international: intlCrop ? intlCrop.price * 80 : 0
+                    };
+                });
+
+                chartInstance.current = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: matchedData.map(d => d.crop),
+                        datasets: [
+                            {
+                                label: 'Local Market (₹/kg)',
+                                data: matchedData.map(d => d.local),
+                                backgroundColor: 'rgba(107, 45, 92, 0.7)',
+                                borderColor: 'rgba(107, 45, 92, 1)',
+                                borderWidth: 2
+                            },
+                            {
+                                label: `${selectedCountry} (₹/kg equiv.)`,
+                                data: matchedData.map(d => d.international),
+                                backgroundColor: 'rgba(74, 124, 89, 0.7)',
+                                borderColor: 'rgba(74, 124, 89, 1)',
+                                borderWidth: 2
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                labels: { color: '#2d2d2d', font: { size: 13 } }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: { color: 'rgba(0, 0, 0, 0.05)' },
+                                ticks: { color: '#666' }
+                            },
+                            x: {
+                                grid: { color: 'rgba(0, 0, 0, 0.05)' },
+                                ticks: { color: '#666' }
+                            }
+                        }
+                    }
+                });
+            };
+
+            if (loading) return <div className="section"><div className="container"><div className="spinner"></div></div></div>;
+
+            return (
+                <div className="section" style={{ paddingTop: '120px', minHeight: '100vh' }}>
+                    <div className="container">
+                        <h2 className="section-title">Market Rates & Analysis</h2>
+                        <p className="section-subtitle">Compare local and international prices to make informed decisions</p>
+
+                        <div className="filter-pills">
+                            <span style={{ fontWeight: 600, color: 'var(--grape-purple)' }}>Compare with:</span>
+                            {countries.map(country => (
+                                <button
+                                    key={country}
+                                    className={`filter-pill ${selectedCountry === country ? 'active' : ''}`}
+                                    onClick={() => setSelectedCountry(country)}
+                                >
+                                    {country}
+                                </button>
+                            ))}
+                        </div>
+
+                        <div className="chart-container">
+                            <h3 style={{ color: 'var(--grape-purple)', marginBottom: '25px' }}>
+                                Price Comparison Chart
+                            </h3>
+                            <div style={{ height: '400px' }}>
+                                <canvas ref={chartRef}></canvas>
+                            </div>
+                        </div>
+
+                        <div className="grid-2" style={{ marginTop: '40px' }}>
+                            <div className="card">
+                                <h3 style={{ color: 'var(--grape-purple)', marginBottom: '20px' }}>
+                                    🇮🇳 Local Prices (India)
+                                </h3>
+                                <table className="price-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Crop</th>
+                                            <th>Price</th>
+                                            <th>Change</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {localPrices.prices.map((item, idx) => (
+                                            <tr key={idx}>
+                                                <td><strong>{item.crop}</strong></td>
+                                                <td>₹{item.price}/{item.unit}</td>
+                                                <td className={item.change > 0 ? 'price-up' : 'price-down'}>
+                                                    {item.change > 0 ? '↑' : '↓'} {Math.abs(item.change)}%
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div className="card">
+                                <h3 style={{ color: 'var(--grape-purple)', marginBottom: '20px' }}>
+                                    🌍 {selectedCountry} Prices
+                                </h3>
+                                <table className="price-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Crop</th>
+                                            <th>Price</th>
+                                            <th>Change</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {internationalPrices.prices.map((item, idx) => (
+                                            <tr key={idx}>
+                                                <td><strong>{item.crop}</strong></td>
+                                                <td>{internationalPrices.currency} {item.price}/{item.unit}</td>
+                                                <td className={item.change > 0 ? 'price-up' : 'price-down'}>
+                                                    {item.change > 0 ? '↑' : '↓'} {Math.abs(item.change)}%
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // News Page
+        function NewsPage({ user }) {
+            const [news, setNews] = useState([]);
+            const [selectedCategory, setSelectedCategory] = useState('All');
+            const [loading, setLoading] = useState(true);
+
+            const categories = ['All', 'Policy', 'Market', 'Weather', 'Export', 'Technology'];
+
+            useEffect(() => {
+                loadNews();
+            }, []);
+
+            const loadNews = async () => {
+                try {
+                    const newsData = await API.getAgriNews(user?.location || 'India');
+                    setNews(newsData);
+                } catch (error) {
+                    console.error('Error loading news:', error);
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            const filteredNews = selectedCategory === 'All' 
+                ? news 
+                : news.filter(item => item.category === selectedCategory);
+
+            if (loading) return <div className="section"><div className="container"><div className="spinner"></div></div></div>;
+
+            return (
+                <div className="section" style={{ paddingTop: '120px', minHeight: '100vh' }}>
+                    <div className="container">
+                        <h2 className="section-title">Agricultural News</h2>
+                        <p className="section-subtitle">
+                            Latest news and updates for {user ? user.location : 'your region'}
+                        </p>
+
+                        <div className="filter-pills">
+                            {categories.map(category => (
+                                <button
+                                    key={category}
+                                    className={`filter-pill ${selectedCategory === category ? 'active' : ''}`}
+                                    onClick={() => setSelectedCategory(category)}
+                                >
+                                    {category}
+                                </button>
+                            ))}
+                        </div>
+
+                        <div style={{ maxWidth: '900px', margin: '0 auto' }}>
+                            {filteredNews.map(item => (
+                                <div key={item.id} className="news-card">
+                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', marginBottom: '10px' }}>
+                                        <div className="news-title">{item.title}</div>
+                                        <span className="crop-badge">{item.category}</span>
+                                    </div>
+                                    <div className="news-meta">
+                                        {item.source} • {new Date(item.date).toLocaleDateString('en-US', { 
+                                            year: 'numeric', 
+                                            month: 'long', 
+                                            day: 'numeric' 
+                                        })}
+                                    </div>
+                                    <div className="news-summary">{item.summary}</div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // Crop Map
+        function CropMap() {
+            const [cropData, setCropData] = useState(null);
+            const [selectedState, setSelectedState] = useState(null);
+            const [loading, setLoading] = useState(true);
+
+            useEffect(() => {
+                loadCropData();
+            }, []);
+
+            const loadCropData = async () => {
+                try {
+                    const data = await API.getCropDistribution();
+                    setCropData(data);
+                } catch (error) {
+                    console.error('Error loading crop data:', error);
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            if (loading) return <div className="section"><div className="container"><div className="spinner"></div></div></div>;
+
+            return (
+                <div className="section" style={{ paddingTop: '120px', minHeight: '100vh' }}>
+                    <div className="container">
+                        <h2 className="section-title">India Crop Distribution Map</h2>
+                        <p className="section-subtitle">Explore which crops are grown across different states</p>
+
+                        <div className="grid-3">
+                            {cropData.states.map(state => (
+                                <div 
+                                    key={state.name}
+                                    className="state-card"
+                                    onClick={() => setSelectedState(state)}
+                                >
+                                    <div className="state-name">📍 {state.name}</div>
+                                    <div style={{ marginTop: '10px' }}>
+                                        <strong style={{ color: 'var(--grape-purple)', fontSize: '14px' }}>Major Crops:</strong>
+                                        <div style={{ marginTop: '8px', display: 'flex', flexDirection: 'column', gap: '5px' }}>
+                                            {Object.entries(state.crops).map(([crop, percentage]) => (
+                                                <div key={crop} style={{ fontSize: '14px', color: 'var(--text-dark)' }}>
+                                                    {crop}: {percentage}%
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px', marginTop: '15px', paddingTop: '15px', borderTop: '1px solid var(--border)' }}>
+                                        <div>
+                                            <div style={{ fontSize: '12px', color: 'var(--text-light)' }}>Exports</div>
+                                            <div style={{ fontSize: '20px', fontWeight: 600, color: 'var(--green-primary)' }}>
+                                                {state.exports}T
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div style={{ fontSize: '12px', color: 'var(--text-light)' }}>Imports</div>
+                                            <div style={{ fontSize: '20px', fontWeight: 600, color: 'var(--grape-purple)' }}>
+                                                {state.imports}T
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+
+                        {selectedState && (
+                            <div className="card" style={{ marginTop: '40px', padding: '40px' }}>
+                                <h3 style={{ color: 'var(--grape-purple)', marginBottom: '20px', fontSize: '28px' }}>
+                                    {selectedState.name} - Detailed Overview
+                                </h3>
+                                <p style={{ lineHeight: '1.8', fontSize: '16px' }}>
+                                    <strong>{selectedState.name}</strong> is a key agricultural state in India, producing diverse crops 
+                                    that contribute significantly to both domestic supply and exports. The state exports approximately{' '}
+                                    <strong style={{ color: 'var(--green-primary)' }}>{selectedState.exports} tons</strong> of agricultural 
+                                    products annually while importing <strong style={{ color: 'var(--grape-purple)' }}>{selectedState.imports} tons</strong> to 
+                                    meet local demand.
+                                </p>
+                                <p style={{ lineHeight: '1.8', fontSize: '16px', marginTop: '15px' }}>
+                                    Primary crops include <strong>{Object.keys(selectedState.crops).join(', ')}</strong>, with{' '}
+                                    <strong>{Object.keys(selectedState.crops)[0]}</strong> being the dominant crop at{' '}
+                                    <strong>{Object.values(selectedState.crops)[0]}%</strong> of total production.
+                                </p>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            );
+        }
+
+        // Export Journey
+        function ExportJourney() {
+            const steps = [
+                {
+                    icon: '📝',
+                    title: 'Registration & Quality Check',
+                    description: 'Register your crop on FarmCure. Our quality team verifies and grades your produce according to international export standards.'
+                },
+                {
+                    icon: '📦',
+                    title: 'Professional Packaging',
+                    description: 'We handle all packaging with international standards. Your produce is carefully packed to maintain freshness during long-distance transport.'
+                },
+                {
+                    icon: '📋',
+                    title: 'Documentation & Compliance',
+                    description: 'FarmCure manages all export documentation including phytosanitary certificates, customs paperwork, and regulatory compliance.'
+                },
+                {
+                    icon: '🚚',
+                    title: 'Transportation to Port',
+                    description: 'Temperature-controlled vehicles transport your produce from farm to port, maintaining quality throughout the journey.'
+                },
+                {
+                    icon: '✈️',
+                    title: 'International Shipping',
+                    description: 'Your crops are shipped via air or sea freight to destination countries. Real-time tracking keeps you informed at every step.'
+                },
+                {
+                    icon: '🏠',
+                    title: 'Delivery to Importer',
+                    description: 'Final delivery to importer\'s location with quality certification. Payment is processed securely through FarmCure platform.'
+                }
+            ];
+
+            return (
+                <div className="section" style={{ paddingTop: '120px', minHeight: '100vh' }}>
+                    <div className="container">
+                        <h2 className="section-title">Export Journey</h2>
+                        <p className="section-subtitle">
+                            We handle everything from your farm to global markets
+                        </p>
+
+                        <div className="card" style={{ marginBottom: '50px', textAlign: 'center', padding: '40px' }}>
+                            <h3 style={{ color: 'var(--grape-purple)', fontSize: '28px', marginBottom: '15px' }}>
+                                Seamless Export Process
+                            </h3>
+                            <p style={{ fontSize: '17px', lineHeight: '1.8', color: 'var(--text-dark)' }}>
+                                FarmCure takes complete responsibility for the entire export process. From quality checks and packaging 
+                                to international shipping and final delivery, we manage every step so you can focus on farming.
+                            </p>
+                        </div>
+
+                        <div className="grid-2" style={{ gap: '40px' }}>
+                            {steps.map((step, index) => (
+                                <div key={index} className="card" style={{ display: 'flex', gap: '20px' }}>
+                                    <div className="feature-icon" style={{ flexShrink: 0 }}>
+                                        {step.icon}
+                                    </div>
+                                    <div>
+                                        <h3 style={{ color: 'var(--grape-purple)', marginBottom: '10px', fontSize: '20px' }}>
+                                            Step {index + 1}: {step.title}
+                                        </h3>
+                                        <p style={{ color: 'var(--text-light)', lineHeight: '1.7' }}>
+                                            {step.description}
+                                        </p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="card" style={{ marginTop: '50px', background: 'linear-gradient(135deg, var(--grape-pale), white)', padding: '40px' }}>
+                            <h3 style={{ color: 'var(--grape-purple)', marginBottom: '25px', fontSize: '24px' }}>
+                                🌍 For International Importers
+                            </h3>
+                            <div className="grid-3">
+                                <div>
+                                    <h4 style={{ color: 'var(--grape-purple)', marginBottom: '10px', fontSize: '18px' }}>
+                                        Browse Quality Crops
+                                    </h4>
+                                    <p style={{ color: 'var(--text-light)', fontSize: '15px' }}>
+                                        View detailed profiles of Indian farms with quality certifications and crop information.
+                                    </p>
+                                </div>
+                                <div>
+                                    <h4 style={{ color: 'var(--grape-purple)', marginBottom: '10px', fontSize: '18px' }}>
+                                        Virtual Farm Tours
+                                    </h4>
+                                    <p style={{ color: 'var(--text-light)', fontSize: '15px' }}>
+                                        Schedule virtual tours or arrange physical visits to verify crop quality firsthand.
+                                    </p>
+                                </div>
+                                <div>
+                                    <h4 style={{ color: 'var(--grape-purple)', marginBottom: '10px', fontSize: '18px' }}>
+                                        Track Your Orders
+                                    </h4>
+                                    <p style={{ color: 'var(--text-light)', fontSize: '15px' }}>
+                                        Real-time tracking from farm to your doorstep with complete transparency.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // Render App
+        ReactDOM.render(<FarmCureApp />, document.getElementById('root'));
+    </script>
+</body>
+</html>

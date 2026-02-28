@@ -1,0 +1,38 @@
+🌾 FARMHARVEST EXPORTS - QUICK START
+=====================================
+
+📁 FILES YOU HAVE:
+1. COMPLETE_SETUP_GUIDE.md - Read this FIRST! (Step-by-step instructions)
+2. farmharvest-backend.js - Your server (already created)
+3. package.json - Dependencies list (already created)
+4. .env.example - Configuration template (already created)
+5. farmcure-complete.html - Your website (use this)
+
+🚀 QUICK START (3 STEPS):
+
+STEP 1: Install Node.js
+→ Go to: https://nodejs.org
+→ Download and install
+
+STEP 2: Set Up MongoDB
+→ Go to: https://www.mongodb.com/cloud/atlas/register
+→ Create FREE account
+→ Create FREE cluster
+→ Get connection string
+
+STEP 3: Configure & Run
+→ Copy .env.example to .env
+→ Add your MongoDB connection string
+→ Add your Gmail + app password
+→ Run: npm install
+→ Run: node farmharvest-backend.js
+→ Open: farmcure-complete.html
+
+📖 DETAILED INSTRUCTIONS:
+Open COMPLETE_SETUP_GUIDE.md for full step-by-step guide with screenshots and troubleshooting.
+
+⏱️ TIME NEEDED: 30 minutes total
+
+💡 TIP: Follow the guide exactly - it's tested and works!
+
+🆘 STUCK? Common issues are solved in the guide!
